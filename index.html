@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Berry Burrow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <h1><img src="assets/logo.webp" alt="Berry Burrow"></h1>
+    <section class="cabinet" aria-label="Arcade game">
+      <header>
+        <div class="stats">
+          <div><span class="pixel">Score</span><strong id="score"></strong></div>
+          <div><span class="pixel">Best</span><strong id="best"></strong></div>
+          <div><span class="pixel">Stage</span><strong id="stage"></strong></div>
+        </div>
+        <div class="fruit"><i class="berry"></i><strong id="count"></strong></div>
+        <div id="extra" role="img" title="Defeat letter mushrooms to spell EXTRA for another life">
+          <span class="pixel">E</span><span class="pixel">X</span><span class="pixel">T</span><span class="pixel">R</span><span class="pixel">A</span>
+        </div>
+        <div id="lives"><i></i><i></i><i></i><strong id="lifeCount" hidden></strong></div>
+        <div class="tools">
+          <button id="sound" aria-label="Mute sound" title="Mute sound (M)">
+            <svg viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="M1 8h5l6-5h2v18h-2l-6-5H1z"/><g fill="none" stroke="currentColor" stroke-width="2.5"><path class="waves" d="M17 7q5 5 0 10m4-14q9 9 0 18"/><path class="cross" d="m17 8 9 9m0-9-9 9"/></g></svg>
+          </button>
+          <button id="pause" aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h6v20H3zm12 0h6v20h-6z"/></svg></button>
+        </div>
+      </header>
+      <div id="field">
+        <canvas width="1100" height="650" aria-label="Berry Burrow. Use arrow keys or WASD to move and dig, Space to throw, P to pause. Collect the berries or defeat the mushrooms."></canvas>
+        <div id="shade" hidden>
+          <section role="dialog" aria-modal="true" aria-labelledby="heading">
+            <h2 class="pixel" id="heading"></h2>
+            <div id="guide" hidden>
+              <p><i class="berry"></i><span>Clear all 24 berries to regain a heart, or defeat every mushroom.</span></p>
+              <p><i class="bunny"></i><span>Dig with arrows or WASD. Chain six berries less than three seconds apart to freeze enemies. Smash ice for 500 points.</span></p>
+              <p><i class="monster"></i><span>Mushrooms follow your tunnels. Orange ones dig shortcuts.</span></p>
+              <p><i class="crystal"></i><span>Grab the centre crystal for 500 points. Blues freeze the regulars. Defeat the gold letter mushroom to clear the blues and thaw the regulars. Spell EXTRA across stages for an extra life.</span></p>
+              <p><i class="orb"></i><span>Press Space or tap Throw to fire or recall. A hit turns a mushroom into a rock. Aim above a tunnel to crush enemies below!</span></p>
+              <p><i class="rock"></i><span>Stop under a boulder, then step aside to drop it on a mushroom. A one-square drop leaves the rock intact.</span></p>
+            </div>
+            <p id="summary"></p>
+            <div class="actions"><button id="primary"></button><button id="restart">New game</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="legend"><div class="arrows"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div><span class="pixel">Move &amp; dig</span></div>
+      <div class="legend"><kbd class="pixel">Space</kbd><span class="pixel">Throw</span></div>
+      <div class="legend"><kbd class="pixel">P</kbd><span class="pixel">Pause</span></div>
+      <button id="help"><kbd><i class="book"></i></kbd><span class="pixel">How to play</span></button>
+    </footer>
+    <nav aria-label="Touch controls">
+      <div id="pad">
+        <button data-key="up" aria-label="Up">↑</button><button data-key="left" aria-label="Left">←</button>
+        <button data-key="down" aria-label="Down">↓</button><button data-key="right" aria-label="Right">→</button>
+      </div>
+      <button id="fire"><i class="orb"></i>Throw</button>
+    </nav>
+    <div id="announce" role="status"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark; --cream:#fff1d2; --night:#0f0e29; --lilac:#cf8ef9; --edge:#d1a3ba}
+body {margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; color:var(--cream); background:#100d30 url(assets/dusk.webp) center/100% 100% fixed no-repeat; font: bold 16px/1.4 ui-monospace,monospace; user-select:none; -webkit-user-select:none}
+main {width:min(96vw,113svh,1280px); container-type:inline-size; text-align:center; margin:auto}
+h1 {width:81%; aspect-ratio:7.15; overflow:hidden; margin:0 auto .65cqw; position:relative}
+h1 img {position:absolute; width:100%; height:218%; top:-54%; left:0}
+.cabinet {background:#11102d; border:.32cqw solid #49347b; border-radius:1.05cqw; box-shadow:0 0 0 .24cqw #140b2c, inset 0 .25cqw #9163be,0 .55cqw #120820,0 .9cqw 2cqw #110a2b88; padding:.25cqw .32cqw .32cqw}
+header,header>div,.legend,footer,#help,.arrows,kbd,button,nav,.actions {display:flex; align-items:center; justify-content:center}
+header {height:6.35cqw; border-bottom:.26cqw solid #694998; padding:.6cqw 0 .7cqw}
+header>div {height:87%; gap:1cqw}
+header>div+div,.legend+.legend,#help {border-left:.22cqw solid #9365ba}
+.stats {width:37.5%; justify-content:space-around; gap:0}
+.stats>div {display:grid; justify-items:center; gap:.65cqw}
+.glyphs {display:block;height:var(--size,1.62cqw);width:auto; overflow:visible; filter:drop-shadow(0 .13cqw #160b26)}
+.stats span {color:var(--lilac); text-transform:uppercase; --size:1.48cqw}
+strong {--size:1.78cqw}
+.fruit {width:15%; gap:.85cqw}
+#extra {width:19.5%;gap:.3cqw}
+#extra span {display:grid;place-items:center;width:3.02cqw;height:3.64cqw;--size:2.05cqw;border-radius:.48cqw;color:#ac99d0;background:#2d214b;box-shadow:inset 0 -.23cqw #201530,inset 0 .16cqw #524072}
+#extra .earned {background:#ffce49;color:#351339;box-shadow:inset 0 -.29cqw #dc7220,inset 0 .24cqw #fff6a0,0 0 .65cqw #ffbe4255}
+#extra .target {color:#ffe672;outline:.15cqw solid #ffcf50}
+#lives {width:14.5%;gap:.45cqw}
+#lifeCount {margin-left:.5cqw;color:#ffdd74}
+.tools {width:13.5%; gap:1.1cqw}
+i {display:inline-block; width:4.2cqw; aspect-ratio:1; background:url(assets/sprites.webp) 0 66.6667% /400% 400%; flex:none}
+#lives i {background-position:66.6667% 66.6667%; width:3.75cqw; transform:scale(1.43)}
+#lives .empty {opacity:.27;filter:grayscale(1)}
+.berry {transform:scale(1.45)}
+.book {background-position:66.6667% 100%; width:3.5cqw; transform:scale(1.22)}
+.bunny {background-position:0 0}
+.rock {background-position:33.333% 66.6667%}
+.orb {background-position:100% 66.6667%}
+.monster {background-position:0 33.333%}
+.crystal {background-position:33.333% 100%}
+button,kbd {font:inherit;color:inherit; background:var(--night); padding:0; border-radius:.62cqw;border:.24cqw solid var(--edge);box-shadow:0 .21cqw #100f22,inset 0 -.2cqw #403357}
+button {cursor:pointer;touch-action:manipulation}
+button:focus-visible {outline:3px solid #ffcd40;outline-offset:3px}
+button:hover {color:#ffd465; border-color:currentColor; background:#25214b}
+button:active,button.held {transform:translateY(2px);background:#452764}
+.tools button {height:4.05cqw; width:4.92cqw}
+.tools svg {height:65%}
+.cross, .muted .waves, [hidden],nav {display:none!important}
+.muted .cross {display:block}
+#field {position:relative}
+canvas {display:block; width:100%; aspect-ratio:22/13;touch-action:none;image-rendering:pixelated}
+footer {height:7.38cqw;--size:1.65cqw; text-shadow:0 2px #141229}
+.legend,#help {height:3.65cqw; gap:1.55cqw; padding:0 1.4cqw}
+#help {border-radius:0; border-width:0 0 0 .22cqw; background:none;box-shadow:none}
+.arrows {gap:.52cqw}
+kbd {height:3.45cqw; min-width:4.1cqw; padding:0 .95cqw}
+.arrows kbd {min-width:3.9cqw; font:bold 2.5cqw/1 Arial,sans-serif; padding:0}
+#shade {position:absolute;inset:0; background:#0c061ac2;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;backdrop-filter:blur(2px);z-index:2}
+[role=dialog] {max-width:min(94%,550px); width:max-content; max-height:95%;overflow:auto; background:var(--night); padding:clamp(12px,2.5cqw,32px);border:3px solid #8663bd;box-shadow:0 0 0 4px #190f31,0 9px #0d081d; border-radius:10px; font-size:clamp(13px,1.8cqw,18px)}
+h2 {display:grid;place-items:center; color:#ffca45;--size:clamp(16px,2.8cqw,32px);margin:.35em 0 .8em}
+p {margin:.7em 0}
+#guide p {display:flex;gap:1em;align-items:center;text-align:left;font:bold .94em/1.4 system-ui}
+#guide i {width:2.8em;transform:scale(1.35)}
+footer .glyphs {filter:drop-shadow(0 1px 2px #060418) drop-shadow(0 0 3px #060418)}
+.actions {gap:1em;margin-top:1.4em}
+.actions button {border:2px solid #d3b0e1;padding:.45em .9em;border-radius:7px}
+#primary {color:#2a132d;background:#ffc148;box-shadow:0 4px #b74a2c;border-color:#ffdf77}
+#announce {position:absolute;overflow:hidden; width:1px;height:1px;clip-path:inset(50%)}
+@media (pointer:coarse), (max-width:720px) {
+  body {background-size:cover}
+  main {width:min(96vw,99svh)}
+  footer {height:auto;margin-top:2cqw}
+  .legend {display:none}
+  #help {height:36px; border:0; --size:clamp(10px,2.4cqw,16px)}
+  #help kbd {height:27px;width:35px;border:1px solid}
+  .book {width:26px}
+  nav {display:flex!important;justify-content:space-between;padding:1em 6cqw; touch-action:none; --key:clamp(42px,12cqw,62px)}
+  nav button {border:2px solid var(--edge);border-radius:10px;background:#141330ed;touch-action:none}
+  #pad {display:grid;grid-template-columns:repeat(3,var(--key));gap:3px}
+  #pad button {width:var(--key); height:var(--key); font:bold 25px Arial}
+  [data-key=up] {grid-column:2}
+  [data-key=left] {grid-column:1;grid-row:2}
+  [data-key=down] {grid-column:2;grid-row:2}
+  [data-key=right] {grid-column:3;grid-row:2}
+  #fire {width:calc(1.75 * var(--key)); aspect-ratio:1; border-radius:50%;flex-direction:column}
+  #fire i {width:var(--key)}
+  #shade {position:fixed; padding:10px}
+  main:has(#shade:not([hidden])) {container-type:normal}
+  header {height:10cqw}
+  .tools {gap:1cqw}
+  .tools button {height:7cqw;width:7cqw}
+  .stats span {--size:1.8cqw}
+  #extra span {height:4.6cqw;--size:2.55cqw}
+  strong {--size:2cqw}
+}
+@media (pointer:coarse) and (orientation:landscape) {
+  main {width:min(75vw,107svh)}
+  nav {position:fixed;inset:0;pointer-events:none;padding:0 1vw;align-items:end;padding-bottom:6vh; --key:min(5.5vw,11svh)}
+  nav button {pointer-events:auto}
+  #help {height:5svh}
+}

@@ -1,0 +1,10 @@
+// Build a single offline copy using only Node's standard library.
+const {readFileSync,writeFileSync} = require('node:fs')
+const source = path => readFileSync(path,'utf8')
+const scripts = ['engine.js','game.js'].map(source).join('\n')
+const html = source('index.html')
+  .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+source('style.css')+'</style>')
+  .replace(/  <script defer.*\n/g,'')
+  .replace('</body>',()=>'<script>\n'+scripts+'\n</script>\n</body>')
+  .replace(/assets\/[a-z]+\.webp/g,path=>'data:image/webp;base64,'+readFileSync(path).toString('base64'))
+writeFileSync('Berry-Burrow.html',html)
